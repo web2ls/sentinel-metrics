@@ -1,4 +1,13 @@
-import { nextJsConfig } from "@repo/eslint-config/next-js";
+import { config as reactConfig } from '@repo/eslint-config/react-internal'
+import reactRefresh from 'eslint-plugin-react-refresh'
+import { defineConfig, globalIgnores } from 'eslint/config'
 
-/** @type {import("eslint").Linter.Config[]} */
-export default nextJsConfig;
+export default defineConfig([
+  globalIgnores(['dist']),
+  ...reactConfig,
+  {
+    files: ['**/*.{ts,tsx}'],
+    plugins: { 'react-refresh': reactRefresh },
+    rules: { 'react-refresh/only-export-components': 'warn' },
+  },
+])
